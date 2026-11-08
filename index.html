@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="100 free, open-source tools that replace the apps you pay for, sorted by section, each with its GitHub link.">
+<meta name="theme-color" content="#07091a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Open Source 100">
+<meta property="og:description" content="100 free, open-source tools that replace the apps you pay for, sorted by section, each with its GitHub link.">
+<meta property="og:url" content="https://anirudhaeran.github.io/open-source-100/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%2307091a%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20font-family%3D%22Arial%20Narrow%2CArial%2Csans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2226%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e8ff59%22%3E100%3C%2Ftext%3E%3C%2Fsvg%3E">
+<title>The Open Source 100</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a phone-first directory. Filters stay stuck to the top; tools run in one column, two on desktop, grouped by section. Single dark look: the @aeran.ai brand. */
+:root {
+  color-scheme: dark;
+  --ink: #07091a;
+  --panel: #10142e;
+  --line: #262c52;
+  --mist: #e7ebff;
+  --dim: #a3abd0;
+  --mark: #e8ff59;
+  --mark-ink: #0a0f2e;
+  --haze: rgba(43, 59, 255, 0.16);
+  --display: "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
+  --body: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Geist Mono", ui-monospace, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--ink); color: var(--mist); font: 400 15px/1.5 var(--body);
+  background-image: radial-gradient(60rem 28rem at 50% -8rem, var(--haze), transparent 70%);
+  background-repeat: no-repeat;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--ink); }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--mark); outline-offset: 2px; }
+
+header.top { padding-block: 40px 22px; display: grid; gap: 14px; }
+.brand { justify-self: start; font: 500 0.78rem/1 var(--mono); color: var(--dim); letter-spacing: 0.04em; text-decoration: none; }
+.brand:hover { color: var(--mist); }
+h1 { margin: 0; font: 800 clamp(2.5rem, 11vw, 4.6rem)/0.95 var(--display); font-stretch: 75%; text-transform: uppercase; letter-spacing: -0.005em; text-wrap: balance; }
+.lock { position: relative; display: inline-block; padding: 0 0.14em; color: var(--mark); }
+.lock::before, .lock::after { content: ""; position: absolute; width: 0.2em; height: 0.2em; border: 3px solid var(--mark); }
+.lock::before { top: -0.03em; left: -0.03em; border-right: 0; border-bottom: 0; }
+.lock::after { bottom: 0.02em; right: -0.03em; border-left: 0; border-top: 0; }
+.intro { margin: 0; color: var(--dim); max-width: 58ch; font-size: 1.02rem; }
+.key { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.86rem; color: var(--dim); }
+.key b { color: var(--mist); font-weight: 600; }
+
+.filters { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--ink); border-block: 1px solid var(--line); padding-block: 10px; }
+.filters .wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.searchrow { display: flex; gap: 8px; align-items: center; }
+#q { flex: 1; min-width: 0; height: 42px; padding: 0 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; color: var(--mist); font: 400 16px var(--body); }
+#q::placeholder { color: var(--dim); }
+.onlyeasy { flex: none; height: 42px; padding: 0 12px; display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--mist); font: 500 0.88rem var(--body); cursor: pointer; }
+.onlyeasy[aria-pressed="true"] { background: var(--mark); color: var(--mark-ink); border-color: var(--mark); }
+.chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin-inline: -2px; padding: 2px; }
+.chips::-webkit-scrollbar { display: none; }
+.chip { flex: none; padding: 6px 11px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--dim); font: 500 0.82rem var(--body); cursor: pointer; white-space: nowrap; }
+.chip[aria-pressed="true"] { background: var(--mist); color: var(--ink); border-color: var(--mist); }
+
+.list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 30px; }
+main { padding-block: 22px 28px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 30px; }
+.count { margin: 0; font: 400 0.82rem var(--mono); color: var(--dim); }
+section.group { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; min-width: 0; }
+h2 { margin: 0; font: 800 1.55rem/1.1 var(--display); font-stretch: 75%; text-transform: uppercase; display: flex; align-items: baseline; gap: 10px; }
+h2 small { font: 400 0.8rem var(--mono); color: var(--dim); text-transform: none; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 10px; }
+.tool { min-width: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 13px 14px; display: grid; gap: 6px; align-content: start; }
+.tool h3 { margin: 0; font: 700 1.14rem/1.2 var(--display); overflow-wrap: anywhere; }
+.instead { font: 400 0.76rem/1.3 var(--mono); color: var(--mark); }
+.tool p { margin: 0; color: var(--dim); font-size: 0.92rem; }
+.meta { margin-top: 4px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font: 400 0.76rem var(--mono); color: var(--dim); }
+.setup { padding: 1px 7px; border-radius: 4px; border: 1px solid var(--line); color: var(--mist); }
+.setup.lv-easy { background: var(--mark); border-color: var(--mark); color: var(--mark-ink); font-weight: 500; }
+.setup.lv-advanced { color: var(--dim); }
+.meta a { margin-left: auto; color: var(--mist); text-underline-offset: 3px; }
+.empty { color: var(--dim); }
+
+.cta { border-top: 1px solid var(--line); padding-block: 30px 6px; }
+.cta .wrap { display: grid; gap: 12px; justify-items: start; }
+.cta h2 { font-size: 1.9rem; }
+.cta p { margin: 0; color: var(--dim); max-width: 52ch; }
+.follow { display: inline-flex; align-items: center; height: 46px; padding: 0 20px; border-radius: 999px; background: var(--mark); color: var(--mark-ink); font: 600 0.95rem var(--body); text-decoration: none; }
+.follow:hover { filter: brightness(1.06); }
+
+footer { padding-block: 26px 44px; color: var(--dim); font-size: 0.86rem; }
+footer .wrap { display: grid; gap: 8px; }
+footer p { margin: 0; max-width: 70ch; }
+footer b { color: var(--mist); font-weight: 600; }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="https://www.instagram.com/aeran.ai/" target="_blank" rel="noopener">@aeran.ai</a>
+    <h1>The open source <span class="lock">100</span></h1>
+    <p class="intro">Free tools you can use instead of the apps you pay for. Pick a section, search for an app you use, or show only the easy ones.</p>
+    <ul class="key">
+      <li><b>Easy</b> Install or open it like a normal app</li>
+      <li><b>Medium</b> Takes a little setup</li>
+      <li><b>Advanced</b> Needs a server or the terminal</li>
+    </ul>
+  </header>
+</div>
+
+<div class="filters">
+  <div class="wrap">
+    <div class="searchrow">
+      <input id="q" type="search" placeholder="Search, e.g. Notion" aria-label="Search tools">
+      <button id="easy" class="onlyeasy" type="button" aria-pressed="false">Easy only</button>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Sections"></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <main>
+    <p class="count" id="count" aria-live="polite">100 tools</p>
+    <div id="list" class="list"></div>
+  </main>
+</div>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Want the next list?</h2>
+    <p>I test AI tools and find the free ones worth your time, in short videos.</p>
+    <a class="follow" href="https://www.instagram.com/aeran.ai/" target="_blank" rel="noopener">Follow @aeran.ai on Instagram</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>How this list was checked.</b> On 7 Nov 2026, every tool had a recognised open-source license, at least 1,000 GitHub stars and an update in the last year. Setup levels are a guide. Not all 100 have been personally tested, so try a tool before you rely on it.</p>
+    <p><b>What free means here.</b> The open-source version is free. Some projects also sell hosted or Pro versions, and some AI tools need a strong computer.</p>
+    <p>Built on <a href="https://github.com/diegoleme/awesome-open-source-alternatives" target="_blank" rel="noopener">awesome-open-source-alternatives</a> by Diego Leme (MIT), with additions.</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const DATA = [["AI assistants","Ollama","ChatGPT","Run AI chat models on your own computer, with no subscription.","Easy","https://github.com/ollama/ollama",186233],["AI assistants","AnythingLLM","NotebookLM","Chat with your own documents in a desktop app.","Easy","https://github.com/Mintplex-Labs/anything-llm",68033],["AI assistants","Open Notebook","NotebookLM","Turn your research into notes and podcasts, on your own setup.","Advanced","https://github.com/lfnovo/open-notebook",41723],["AI assistants","Vane","Perplexity","An AI search engine that answers with sources.","Advanced","https://github.com/ItzCrazyKns/Vane",38057],["AI assistants","Presenton","Gamma","Create presentations from a prompt with AI.","Medium","https://github.com/presenton/presenton",11771],["AI assistants","OpenCode","Claude Code","An AI coding agent that works with many different models.","Medium","https://github.com/anomalyco/opencode",225187],["AI assistants","Continue","Cursor","AI coding help inside your code editor.","Medium","https://github.com/continuedev/continue",36428],["Voice and audio","VoiceStudio","ElevenLabs","Clone voices, dub videos and narrate text on your own device.","Medium","https://github.com/debpalash/VoiceStudio",103452],["Voice and audio","Voicebox","ElevenLabs","An AI voice studio for cloning and dictation.","Easy","https://github.com/jamiepine/voicebox",59875],["Voice and audio","F5-TTS","ElevenLabs","Turn text into natural speech. Needs a strong graphics card.","Advanced","https://github.com/SWivid/F5-TTS",15530],["Voice and audio","RVC","Voice changers","Change one voice into another. Needs a strong graphics card.","Advanced","https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI",39087],["Voice and audio","pyVideoTrans","Dubbing tools","Translate and dub videos into other languages.","Medium","https://github.com/jianchang512/pyvideotrans",19665],["Voice and audio","Handy","Wispr Flow","Hold a key, speak, and your words appear. Works offline.","Easy","https://github.com/cjpais/Handy",37886],["Voice and audio","OpenWhispr","Wispr Flow","Voice typing on your computer, with local models.","Easy","https://github.com/OpenWhispr/openwhispr",10921],["Voice and audio","Meetily","Otter","Private AI meeting notes that run on your computer.","Easy","https://github.com/Zackriya-Solutions/meetily",32509],["Voice and audio","Buzz","Otter","Turn audio and video into text, offline.","Easy","https://github.com/chidiwilliams/buzz",22474],["Voice and audio","Vibe","Otter","Simple offline transcription for audio and video.","Easy","https://github.com/thewh1teagle/vibe",8022],["Voice and audio","Ultimate Vocal Remover","Lalal.ai","Split vocals and instruments from any song.","Easy","https://github.com/Anjok07/ultimatevocalremovergui",27006],["Voice and audio","ACE-Step 1.5","Suno","Make AI music on your own computer. Needs a strong graphics card.","Medium","https://github.com/ace-step/ACE-Step-1.5",14478],["Images and design","ComfyUI","Midjourney","Make AI images and video with a visual workflow. Needs a strong graphics card.","Medium","https://github.com/Comfy-Org/ComfyUI",145536],["Images and design","Invoke","Midjourney","A friendlier studio for AI images. Needs a strong graphics card.","Medium","https://github.com/invoke-ai/InvokeAI",29013],["Images and design","Krita AI Diffusion","Photoshop generative fill","Add AI generative fill to the free Krita art app.","Medium","https://github.com/Acly/krita-ai-diffusion",10850],["Images and design","Penpot","Figma","Design screens and prototypes in your browser.","Easy","https://github.com/penpot/penpot",62154],["Images and design","Upscayl","Topaz Photo AI","Make blurry images sharper and bigger with AI.","Easy","https://github.com/upscayl/upscayl",51905],["Images and design","rembg","Remove.bg","Remove image backgrounds automatically.","Advanced","https://github.com/danielgatis/rembg",25373],["Images and design","darktable","Lightroom","Edit and organize your photos.","Easy","https://github.com/darktable-org/darktable",13407],["Images and design","RawTherapee","Lightroom","Edit RAW photos from your camera.","Easy","https://github.com/RawTherapee/RawTherapee",4281],["Images and design","TRELLIS","Meshy","Turn text or an image into a 3D model. Needs a strong graphics card.","Advanced","https://github.com/microsoft/TRELLIS",14208],["Video","Shotcut","Premiere Pro","A full video editor for Windows, Mac and Linux.","Easy","https://github.com/mltframework/shotcut",15628],["Video","Natron","After Effects","Visual effects and compositing for video.","Medium","https://github.com/NatronGitHub/Natron",5672],["Video","auto-editor","Descript","Cut out silences from your videos automatically.","Medium","https://github.com/WyattBlue/auto-editor",5801],["Video","FunClip","Opus Clip","Find and clip the best moments from long videos.","Advanced","https://github.com/modelscope/FunClip",6506],["Video","AI-Youtube-Shorts-Generator","Opus Clip","Turn long YouTube videos into Shorts with AI.","Advanced","https://github.com/Anil-matcha/AI-Youtube-Shorts-Generator",5798],["Video","Wan","Runway","Make AI video on your own machine. Needs a very strong graphics card.","Advanced","https://github.com/Wan-Video/Wan2.1",17400],["Video","LTX-Video","Kling","Make AI video locally. Needs a very strong graphics card.","Advanced","https://github.com/Lightricks/LTX-Video",11336],["Writing and documents","Harper","Grammarly","A fast grammar checker that stays private on your device.","Easy","https://github.com/Automattic/harper",17461],["Writing and documents","LanguageTool","Grammarly","Grammar and style checking for over 25 languages.","Easy","https://github.com/languagetool-org/languagetool",15234],["Writing and documents","LibreTranslate","DeepL","A translation tool you can run yourself.","Advanced","https://github.com/LibreTranslate/LibreTranslate",17290],["Writing and documents","PDF Arranger","Adobe Acrobat","Merge, split, rotate and reorder PDF pages.","Easy","https://github.com/pdfarranger/pdfarranger",6028],["Writing and documents","OCRmyPDF","Adobe Acrobat","Make scanned PDFs searchable.","Medium","https://github.com/ocrmypdf/OCRmyPDF",35259],["Writing and documents","Marker","Mathpix","Turn PDFs into clean, editable text.","Advanced","https://github.com/datalab-to/marker",40803],["Writing and documents","PaddleOCR","Text scanners","Pull text out of images and scans.","Advanced","https://github.com/PaddlePaddle/PaddleOCR",92397],["Notes and tasks","AppFlowy","Notion","An all-in-one workspace for notes, docs and projects, with AI.","Easy","https://github.com/AppFlowy-IO/AppFlowy",78377],["Notes and tasks","Trilium","Evernote","A notes app for building your personal knowledge base.","Easy","https://github.com/TriliumNext/Trilium",38730],["Notes and tasks","Plane","Jira","Plan projects and track work with your team.","Advanced","https://github.com/makeplane/plane",62117],["Notes and tasks","OpenProject","Jira","Full project management for bigger teams.","Advanced","https://github.com/opf/openproject",17080],["Notes and tasks","Leantime","Asana","Simple project management for small teams.","Advanced","https://github.com/Leantime/leantime",12014],["Notes and tasks","Wekan","Trello","Kanban boards for your tasks.","Advanced","https://github.com/wekan/wekan",21159],["Notes and tasks","Kanboard","Trello","A minimal kanban board.","Advanced","https://github.com/kanboard/kanboard",9944],["Notes and tasks","Vikunja","Todoist","A to-do app you control.","Advanced","https://github.com/go-vikunja/vikunja",5988],["Notes and tasks","Cal.diy","Calendly","Let people book meetings with you.","Advanced","https://github.com/calcom/cal.diy",49765],["Notes and tasks","Huginn","Zapier","Build agents that watch the web and act for you.","Advanced","https://github.com/huginn/huginn",50310],["Notes and tasks","FreshRSS","Feedly","Follow your favourite sites in one reader.","Advanced","https://github.com/FreshRSS/FreshRSS",16523],["Notes and tasks","Wallabag","Pocket","Save articles to read later.","Advanced","https://github.com/wallabag/wallabag",13053],["Files and office","Syncthing","Google Drive","Sync files between your devices, with no cloud.","Easy","https://github.com/syncthing/syncthing",90180],["Files and office","Nextcloud","Google Drive","Your own private cloud for files.","Advanced","https://github.com/nextcloud/server",37437],["Files and office","Immich","Google Photos","Back up and browse your photos on your own server.","Advanced","https://github.com/immich-app/immich",118445],["Files and office","CryptPad","Google Docs","Private, encrypted documents you can work on together.","Easy","https://github.com/cryptpad/cryptpad",8051],["Files and office","ONLYOFFICE","Google Docs","Online documents, sheets and slides.","Advanced","https://github.com/ONLYOFFICE/DocumentServer",7096],["Files and office","HedgeDoc","Google Docs","Write notes together in real time.","Advanced","https://github.com/hedgedoc/hedgedoc",7505],["Meetings and team chat","Jitsi Meet","Zoom","Free video meetings in your browser, no account needed.","Easy","https://github.com/jitsi/jitsi-meet",30210],["Meetings and team chat","Element","Slack","Secure team chat.","Easy","https://github.com/element-hq/element-web",13641],["Meetings and team chat","Zulip","Slack","Team chat organized by topic.","Advanced","https://github.com/zulip/zulip",26185],["Meetings and team chat","RustDesk","TeamViewer","Control another computer remotely.","Easy","https://github.com/rustdesk/rustdesk",128522],["Meetings and team chat","Vaultwarden","1Password","Host your own password manager.","Advanced","https://github.com/dani-garcia/vaultwarden",70367],["Marketing and social","Listmonk","Mailchimp","Send newsletters to your own email list.","Advanced","https://github.com/knadh/listmonk",24184],["Marketing and social","Ghost","Substack","Publish a blog or newsletter and earn from it.","Advanced","https://github.com/TryGhost/Ghost",55704],["Marketing and social","WriteFreely","Medium","A simple, clean blogging platform.","Advanced","https://github.com/writefreely/writefreely",5285],["Marketing and social","LinkStack","Linktree","Your own link-in-bio page.","Advanced","https://github.com/LinkStackOrg/LinkStack",3942],["Marketing and social","LittleLink","Linktree","A simple link-in-bio page you can customize.","Medium","https://github.com/sethcottle/littlelink",3125],["Marketing and social","YOURLS","Bitly","Your own short links, with click stats.","Advanced","https://github.com/YOURLS/YOURLS",12297],["Marketing and social","Shlink","Bitly","Create and track short links.","Advanced","https://github.com/shlinkio/shlink",5408],["Marketing and social","Fider","Canny","Collect feature ideas and votes from customers.","Advanced","https://github.com/getfider/fider",4609],["Marketing and social","Mastodon","X and Facebook","A social network no single company owns.","Easy","https://github.com/mastodon/mastodon",50494],["Marketing and social","Pixelfed","Instagram","Photo sharing without ads or tracking.","Easy","https://github.com/pixelfed/pixelfed",7142],["Website analytics","Umami","Google Analytics","Simple, privacy-friendly website stats.","Advanced","https://github.com/umami-software/umami",39967],["Website analytics","Plausible","Google Analytics","Lightweight website stats with no cookies.","Advanced","https://github.com/plausible/analytics",29788],["Website analytics","Matomo","Google Analytics","Full website analytics that you own.","Advanced","https://github.com/matomo-org/matomo",22012],["Website analytics","Ackee","Google Analytics","Minimal website stats for your site.","Advanced","https://github.com/electerious/Ackee",4723],["Store, sales and support","WooCommerce","Shopify","Turn a WordPress site into an online store.","Medium","https://github.com/woocommerce/woocommerce",10583],["Store, sales and support","Bagisto","Shopify","A full online store you run yourself.","Advanced","https://github.com/bagisto/bagisto",28344],["Store, sales and support","Saleor","Shopify","A modern store engine for custom shops.","Advanced","https://github.com/saleor/saleor",23515],["Store, sales and support","Sylius","Shopify","A store platform for custom selling.","Advanced","https://github.com/Sylius/Sylius",8567],["Store, sales and support","ERPNext","SAP","Run accounting, stock and sales in one system.","Advanced","https://github.com/frappe/erpnext",41048],["Store, sales and support","SuiteCRM","Salesforce","Manage your customers and sales pipeline.","Advanced","https://github.com/SuiteCRM/SuiteCRM",5852],["Store, sales and support","IDURAR ERP CRM","Salesforce","Simple invoicing and customer management.","Advanced","https://github.com/idurar/idurar-erp-crm",8943],["Store, sales and support","Corteza","Salesforce","Build your own CRM and business apps.","Advanced","https://github.com/cortezaproject/corteza",2187],["Store, sales and support","Zammad","Zendesk","Handle customer support tickets.","Advanced","https://github.com/zammad/zammad",6091],["Store, sales and support","FreeScout","Zendesk","A simple shared inbox for customer help.","Advanced","https://github.com/freescout-help-desk/freescout",4646],["Store, sales and support","osTicket","Zendesk","A classic support ticket system.","Advanced","https://github.com/osTicket/osTicket",4003],["Build apps and sites","Supabase","Firebase","The backend for your app: database, login and storage.","Advanced","https://github.com/supabase/supabase",114630],["Build apps and sites","Appwrite","Firebase","A complete backend for web and mobile apps.","Advanced","https://github.com/appwrite/appwrite",57888],["Build apps and sites","Coolify","Netlify","Host your apps and sites on your own server.","Advanced","https://github.com/coollabsio/coolify",65746],["Build apps and sites","Uptime Kuma","UptimeRobot","Get alerts when your website goes down.","Advanced","https://github.com/louislam/uptime-kuma",93344],["Build apps and sites","Hoppscotch","Postman","Test APIs in your browser.","Easy","https://github.com/hoppscotch/hoppscotch",80763],["Build apps and sites","Bruno","Postman","Test APIs in a simple desktop app.","Easy","https://github.com/usebruno/bruno",48262],["Build apps and sites","Gitea","GitHub","Host your own code projects.","Advanced","https://github.com/go-gitea/gitea",58941],["Money and home","Actual Budget","YNAB","Plan your budget and track your spending.","Medium","https://github.com/actualbudget/actual",30057],["Money and home","Firefly III","YNAB","Track your personal money in detail.","Advanced","https://github.com/firefly-iii/firefly-iii",25151],["Money and home","Home Assistant","Alexa","Control your smart home privately.","Medium","https://github.com/home-assistant/core",92042]].map(([section, name, replaces, what, setup, url, stars]) => ({ section, name, replaces, what, setup, url, stars }));
+  const sections = [...new Set(DATA.map((d) => d.section))];
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  const k = (n) => (n >= 1000 ? Math.round(n / 100) / 10 : n).toString().replace(/\.0$/, '') + (n >= 1000 ? 'k' : '');
+  const state = { section: 'All', easy: false, q: '' };
+
+  function chips() {
+    const box = $('chips');
+    box.replaceChildren(...['All', ...sections].map((s) => {
+      const b = el('button', 'chip', s);
+      b.type = 'button';
+      b.setAttribute('aria-pressed', String(state.section === s));
+      b.addEventListener('click', () => { state.section = s; chips(); render(); });
+      return b;
+    }));
+  }
+
+  function card(d) {
+    const a = el('article', 'tool');
+    a.append(el('h3', '', d.name), el('div', 'instead', 'instead of ' + d.replaces), el('p', '', d.what));
+    const m = el('div', 'meta');
+    m.append(el('span', 'setup lv-' + d.setup.toLowerCase(), d.setup), el('span', '', k(d.stars) + ' stars'));
+    const link = el('a', '', 'GitHub');
+    link.href = d.url; link.target = '_blank'; link.rel = 'noopener';
+    link.setAttribute('aria-label', d.name + ' on GitHub');
+    m.append(link);
+    a.append(m);
+    return a;
+  }
+
+  function render() {
+    const q = state.q.trim().toLowerCase();
+    const shown = DATA.filter((d) =>
+      (state.section === 'All' || d.section === state.section) &&
+      (!state.easy || d.setup === 'Easy') &&
+      (!q || (d.name + ' ' + d.replaces + ' ' + d.what + ' ' + d.section).toLowerCase().includes(q)));
+    $('count').textContent = shown.length + (shown.length === 1 ? ' tool' : ' tools');
+    const box = $('list');
+    if (!shown.length) { box.replaceChildren(el('p', 'empty', 'No tools match. Try another word, or turn off Easy only.')); return; }
+    box.replaceChildren(...sections.filter((s) => shown.some((d) => d.section === s)).map((s) => {
+      const items = shown.filter((d) => d.section === s);
+      const g = el('section', 'group');
+      const h = el('h2', '', s);
+      h.append(el('small', '', String(items.length)));
+      const grid = el('div', 'grid');
+      grid.append(...items.map(card));
+      g.append(h, grid);
+      return g;
+    }));
+  }
+
+  $('q').addEventListener('input', (e) => { state.q = e.target.value; render(); });
+  $('easy').addEventListener('click', (e) => { state.easy = !state.easy; e.currentTarget.setAttribute('aria-pressed', String(state.easy)); render(); });
+  chips();
+  render();
+})();
+</script>
+</html>
