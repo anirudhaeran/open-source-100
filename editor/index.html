@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en" data-os="win">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="How to install Concat, a free, open-source video editor with no watermark, no account and no paywall, and connect it to Claude.">
+<meta name="theme-color" content="#eceff2">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CapCut Pro, free version">
+<meta property="og:description" content="How to install Concat, a free, open-source video editor with no watermark, no account and no paywall, and connect it to Claude.">
+<meta property="og:url" content="https://anirudhaeran.github.io/open-source-100/editor">
+<title>CapCut Pro, free version</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232746c4'/%3E%3Cpath d='M16 20h32v20H16zM20 40h6v8h-6zM38 40h6v8h-6z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Geist+Mono:wght@400..600&family=Inter+Tight:wght@400..700&display=swap">
+<style>
+:root { --paper:#eceff2; --card:#fff; --ink:#111a3a; --dim:#56608a; --line:#d7ddec; --blue:#2746c4; --soft:#e3e9ff; --warm:#ffe9db; --hot:#b5521a; --bot:#d97757;
+  --display:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif; --body:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"Geist Mono",ui-monospace,Consolas,monospace; color-scheme: light; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { margin: 0; color: var(--ink); background: var(--paper); font: 400 17px/1.55 var(--body); -webkit-text-size-adjust: 100%;
+  background-image: radial-gradient(46rem 30rem at -10% 8rem, rgba(60,96,240,.17), transparent 70%), radial-gradient(40rem 28rem at 110% 12rem, rgba(255,158,94,.24), transparent 70%); background-repeat: no-repeat; }
+.wrap { max-width: 720px; margin: 0 auto; padding-inline: max(18px, env(safe-area-inset-left, 0px)) max(18px, env(safe-area-inset-right, 0px)); }
+a { color: var(--blue); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: 6px; }
+h1, h2, h3 { font-family: var(--display); letter-spacing: -.035em; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+b, strong { font-weight: 700; }
+
+.who { display: flex; align-items: center; gap: 10px; padding-top: max(22px, env(safe-area-inset-top, 0px)); text-decoration: none; color: var(--ink); font-weight: 700; width: max-content; }
+.who img { width: 38px; height: 38px; border-radius: 50%; display: block; }
+.who svg, .card-follow svg { width: 17px; height: 17px; display: block; }
+.who span { display: inline-flex; align-items: center; gap: 5px; }
+
+.hero { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 12px; align-items: end; padding-block: 30px 22px; }
+h1 { font-weight: 800; font-size: clamp(2rem, 9.7vw, 4.4rem); line-height: 1; white-space: nowrap; }
+h1 span { display: inline-block; margin: 8px 0 0 -4px; padding: 0 .2em .1em; background: var(--blue); color: #fff; border-radius: .16em; }
+.hero svg { width: clamp(80px, 22vw, 150px); height: auto; display: block; }
+.intro { font-size: 1.1rem; color: var(--dim); max-width: 46ch; }
+
+.phone { display: none; margin-top: 18px; padding: 14px 16px; border-radius: 16px; background: var(--warm); align-items: center; justify-content: space-between; gap: 14px; }
+.phone p { font-size: .97rem; line-height: 1.4; }
+@media (max-width: 760px) { .phone { display: flex; } }
+
+.btn { flex: none; border: 0; cursor: pointer; font: 700 .93rem/1 var(--body); color: #fff; background: var(--ink); padding: 0 16px; min-height: 44px; border-radius: 12px; }
+
+section { padding-top: 46px; }
+h2 { font-weight: 800; font-size: clamp(1.75rem, 7vw, 2.3rem); line-height: 1.05; margin-bottom: 14px; }
+h2 + p.sub { color: var(--dim); }
+.card { background: var(--card); border-radius: 20px; padding: 18px; box-shadow: 0 1px 2px rgba(24,38,100,.07), 0 12px 32px rgba(24,38,100,.08); }
+
+.pick { display: grid; gap: 12px; margin-top: 16px; }
+@media (min-width: 620px) { .pick { grid-template-columns: 1fr 1fr; } }
+.pick a { display: grid; gap: 6px; align-content: start; color: inherit; text-decoration: none; }
+.pick h3 { font-size: 1.42rem; font-weight: 800; line-height: 1.1; }
+.pick p { color: var(--dim); font-size: 1rem; line-height: 1.45; }
+.pick .go { color: var(--blue); font-weight: 700; margin-top: 4px; }
+
+.os { position: sticky; top: 0; z-index: 5; margin-top: 40px; padding-block: 10px; background: var(--paper); border-block: 1px solid var(--line); }
+.os .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.os p { font-weight: 600; font-size: .97rem; }
+.seg { display: flex; background: #dfe4ee; border-radius: 12px; padding: 3px; }
+.seg button { border: 0; background: none; font: 700 .93rem/1 var(--body); color: var(--dim); min-height: 40px; padding: 0 16px; border-radius: 10px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(24,38,100,.18); }
+[data-os="win"] .mac, [data-os="mac"] .win { display: none !important; }
+
+ol.steps { list-style: none; counter-reset: s; margin: 18px 0 0; padding: 0; display: grid; gap: 12px; }
+ol.steps > li { counter-increment: s; position: relative; padding-left: 62px; min-width: 0; }
+ol.steps > li::before { content: counter(s); position: absolute; left: 16px; top: 17px; width: 32px; height: 32px; border-radius: 10px; background: var(--blue); color: #fff; display: grid; place-items: center; font: 800 1.05rem/1 var(--display); }
+ol.steps h3 { font-size: 1.22rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.25; padding-top: 3px; }
+ol.steps p { margin-top: 6px; }
+.small { color: var(--dim); font-size: .95rem; line-height: 1.5; }
+
+.cmd { display: flex; align-items: stretch; gap: 0; margin-top: 10px; background: var(--ink); color: #eef1ff; border-radius: 12px; overflow: hidden; min-width: 0; }
+.cmd code { flex: 1; min-width: 0; padding: 12px 14px; font: 500 .88rem/1.55 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.cmd code em { font-style: normal; color: #ffb27d; }
+.cmd button { flex: none; width: 66px; border: 0; border-left: 1px solid rgba(255,255,255,.14); background: transparent; color: #fff; font: 700 .85rem/1 var(--body); cursor: pointer; }
+.cmd button:hover { background: rgba(255,255,255,.09); }
+
+.keys { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 8px; }
+.keys a { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 48px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: var(--ink); font-weight: 600; }
+.keys a span { color: var(--blue); font-weight: 700; font-size: .93rem; flex: none; }
+
+.done { margin-top: 14px; padding: 14px 16px; border-radius: 16px; background: var(--soft); }
+.facts { display: grid; gap: 12px; margin-top: 16px; }
+.facts h3 { font-size: 1.2rem; font-weight: 700; letter-spacing: -.02em; margin-bottom: 4px; }
+.warn { background: var(--warm); box-shadow: none; }
+dl { margin: 16px 0 0; display: grid; gap: 14px; }
+dt { font-weight: 700; } dd { margin: 2px 0 0; color: var(--dim); }
+dd code, p code, .small code { font: 500 .9em var(--mono); background: rgba(39,70,196,.09); padding: 1px 6px; border-radius: 6px; color: var(--ink); }
+
+.card-follow { display: flex; align-items: center; gap: 14px; margin-top: 16px; }
+.card-follow img { width: 60px; height: 60px; border-radius: 50%; flex: none; }
+.card-follow div { flex: 1; min-width: 0; }
+.card-follow .nm { display: flex; align-items: center; gap: 5px; font: 800 1.3rem/1.15 var(--display); letter-spacing: -.03em; }
+.card-follow a { background: var(--blue); color: #fff; text-decoration: none; font-weight: 700; border-radius: 12px; min-height: 46px; padding: 0 20px; display: inline-flex; align-items: center; }
+footer { padding-block: 34px 56px; color: var(--dim); font-size: .92rem; display: grid; gap: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: .97rem; } th, td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; } th { color: var(--dim); font-weight: 600; font-size: .9rem; } tr:last-child td { border-bottom: 0; }
+.say { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+.ask { display: flex; align-items: stretch; margin-top: 10px; border: 1px solid var(--line); background: #fff; border-radius: 12px; overflow: hidden; }
+.ask p { flex: 1; min-width: 0; margin: 0 !important; padding: 11px 14px; font-size: 1rem; line-height: 1.45; overflow-wrap: anywhere; } .ask p em { font-style: normal; color: var(--hot); font-weight: 600; }
+.ask button { flex: none; width: 66px; border: 0; border-left: 1px solid var(--line); background: var(--soft); color: var(--blue); font: 700 .85rem/1 var(--body); cursor: pointer; }
+.app { display: grid; gap: 8px; } .app .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; } .app h3 { font-size: 1.42rem; font-weight: 800; } .app .was { color: var(--dim); font-weight: 600; } .app .was s { text-decoration-color: #e5383b; text-decoration-thickness: 2px; }
+.app .get { justify-self: start; display: inline-flex; align-items: center; min-height: 46px; padding: 0 18px; border-radius: 12px; background: var(--blue); color: #fff; font-weight: 700; text-decoration: none; margin-top: 4px; }
+.stack { display: grid; gap: 12px; margin-top: 16px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (max-width: 420px) { ol.steps > li { padding-left: 18px; } ol.steps > li::before { position: static; margin-bottom: 10px; } }
+</style>
+
+<header class="wrap">
+  <a class="who" href="https://www.instagram.com/aeran.ai/" target="_blank" rel="noopener"><img src="data:image/jpeg;base64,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" alt=""><span>aeran.ai <svg role="img" aria-label="Verified" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="11" fill="#fff"/><path fill="#0095F6" fill-rule="evenodd" d="M19.998 3.094 14.638 0l-2.972 5.15H5.432v6.354L0 14.64 3.094 20 0 25.359l5.432 3.137v5.905h5.975L14.638 40l5.36-3.094L25.358 40l3.232-5.6h6.162v-6.01L40 25.359 36.905 20 40 14.641l-5.248-3.03v-6.46h-6.419L25.358 0l-5.36 3.094Zm7.415 11.225 2.254 2.287-11.43 11.5-6.835-6.93 2.244-2.258 4.587 4.581 9.18-9.18Z"/></svg></span></a>
+  <div class="hero"><h1>CapCut Pro,<br><span>free version</span></h1><svg viewBox="0 0 170 190" role="img" aria-label="Claude holding a sign: $0"><rect x="13" y="4" width="144" height="62" rx="13" fill="#fff" stroke="#111a3a" stroke-width="4"/><text x="85" y="51" text-anchor="middle" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="800" font-size="46" letter-spacing="-2" fill="#2746c4">$0</text><g fill="#d97757"><rect x="16" y="68" width="19" height="58"/><rect x="135" y="68" width="19" height="58"/><rect x="31" y="92" width="108" height="66"/><rect x="31" y="155" width="16" height="31"/><rect x="59" y="155" width="16" height="31"/><rect x="95" y="155" width="16" height="31"/><rect x="123" y="155" width="16" height="31"/></g><g fill="#141413"><rect x="53" y="110" width="12" height="12"/><rect x="105" y="110" width="12" height="12"/></g></svg></div>
+  <p class="intro">The setup from Day 12. Concat is a free video editor with auto-captions, background removal, voice cleanup and 4K export. And you can connect Claude to it.</p>
+  <div class="phone"><p><b>This is easiest on a computer.</b> Send yourself the link and open it there.</p><button class="btn" id="share" type="button">Send link</button></div>
+</header>
+
+<main>
+<section class="wrap">
+  <h2>What you get</h2>
+  <div class="facts">
+    <div class="card"><h3>No watermark, no account, no paywall</h3><p>Every feature is free. You don't sign up for anything.</p></div>
+    <div class="card"><h3>The hard parts are built in</h3><p>Auto-captions, background removal, voice cleanup, effects, keyframes, and export up to 4K at 60 fps.</p></div>
+    <div class="card"><h3>Nothing gets uploaded</h3><p>It all runs on your computer, the AI too. Your videos never leave your disk.</p></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>Check your computer</h2>
+  <div class="card" style="margin-top:16px"><table><tr><th>Part</th><th>You need</th></tr><tr><td>System</td><td>Windows (Intel or AMD, not ARM), Mac with macOS 12 or newer, Linux, or an Android phone</td></tr><tr><td>Memory (RAM)</td><td>4 GB to run it. 16 GB for smooth 4K.</td></tr><tr><td>Free space</td><td>500 MB for the app, about 3 GB more if you download every AI model</td></tr></table></div>
+  <p class="done">There is no iPhone or iPad version.</p>
+</section>
+
+<div class="os"><div class="wrap"><p>Your computer</p><div class="seg" role="group" aria-label="Your computer"><button type="button" data-set="win" aria-pressed="true">Windows</button><button type="button" data-set="mac" aria-pressed="false">Mac</button></div></div></div>
+
+<section class="wrap" style="padding-top:34px">
+  <h2>Install it</h2>
+  <ol class="steps">
+    <li class="card"><h3>Download it from the real site</h3>
+      <p>Go to <a href="https://concatapp.com/" target="_blank" rel="noopener">concatapp.com</a>. It picks the right version for your computer. The other safe place is its <a href="https://github.com/jub0t/Concat/releases" target="_blank" rel="noopener">GitHub page</a>. A copy that costs money or shows ads is not the real one.</p></li>
+    <li class="card win"><h3>Run the setup</h3>
+      <p>Windows may stop it the first time, because the app isn't signed yet. Click <b>More info</b>, then <b>Run anyway</b>.</p></li>
+    <li class="card mac"><h3>Drag it to Applications</h3>
+      <p>Open the download and drag Concat into <b>Applications</b>. If your Mac says the app is damaged or can't be opened, open <b>Terminal</b>, paste this once and press Enter:</p>
+      <div class="cmd"><code>xattr -dr com.apple.quarantine /Applications/Concat.app</code><button type="button">Copy</button></div></li>
+  </ol>
+</section>
+
+<section class="wrap">
+  <h2>Your first edit</h2>
+  <ol class="steps">
+    <li class="card"><h3>Make a project</h3>
+      <p>Click <b>New project</b>. For Reels, TikTok and Shorts pick <b>9:16</b> and <b>1080p</b>. It saves by itself from now on.</p></li>
+    <li class="card"><h3>Bring in your video</h3>
+      <p>Click <b>Import</b> (or press <span class="win">Ctrl + I</span><span class="mac">⌘ + I</span>), then double-click the video to put it on the timeline.</p></li>
+    <li class="card"><h3>Add captions</h3>
+      <p>Select the clip and click the <b>T</b> button on the timeline (<b>Generate Captions</b>). Pick the <b>Base (English)</b> model and a style, then <b>Generate captions</b>. The first time, it downloads the model (148 MB). After that it works offline.</p></li>
+    <li class="card"><h3>Export</h3>
+      <p>Click <b>Export</b> at the top right. Up to 4K at 60 fps, with no watermark.</p></li>
+  </ol>
+</section>
+
+<section class="wrap" id="claude">
+  <h2>Connect Claude</h2>
+  <p class="sub">The best part. Concat has a connection for Claude built in, so Claude can cut, add titles and captions, and export for you.</p>
+  <ol class="steps">
+    <li class="card"><h3>In Claude Code</h3>
+      <p class="win">Open <b>Command Prompt</b> (search for "cmd" in the Start menu) and paste:</p>
+      <p class="mac">Open <b>Terminal</b> and paste:</p>
+      <div class="cmd win"><code>claude mcp add concat -- "%LOCALAPPDATA%\Programs\Concat\concat.exe" --mcp</code><button type="button">Copy</button></div>
+      <div class="cmd mac"><code>claude mcp add concat -- /Applications/Concat.app/Contents/MacOS/concat --mcp</code><button type="button">Copy</button></div>
+      <p class="small win" style="margin-top:8px">Installed it with the .msi file, or for everyone on the PC? Use <code>"C:\Program Files\Concat\concat.exe"</code> as the path instead.</p></li>
+    <li class="card"><h3>Or in the Claude app</h3>
+      <p>Go to <b>Settings › Developer › Edit Config</b> and add this to the file, then restart Claude:</p>
+      <div class="cmd win"><code>{ "mcpServers": { "concat": { "command": "C:\\Program Files\\Concat\\concat.exe", "args": ["--mcp"] } } }</code><button type="button">Copy</button></div>
+      <div class="cmd mac"><code>{ "mcpServers": { "concat": { "command": "/Applications/Concat.app/Contents/MacOS/concat", "args": ["--mcp"] } } }</code><button type="button">Copy</button></div>
+      <p class="small win" style="margin-top:8px">If you installed it just for you, the path is <code>C:\\Users\\<em>your name</em>\\AppData\\Local\\Programs\\Concat\\concat.exe</code>. If the file already has other connections, add only the <code>"concat"</code> part inside <code>"mcpServers"</code>.</p></li>
+    <li class="card"><h3>Tell Claude what to cut</h3>
+      <div class="ask"><p>Make a new Concat project with <em>my-video.mp4</em>, cut the first 3 seconds and export it.</p><button type="button">Copy</button></div>
+      <p class="small" style="margin-top:8px">Claude makes and saves its own projects. It doesn't change the project you have open in the window.</p></li>
+  </ol>
+</section>
+
+<section class="wrap">
+  <h2>Good to know</h2>
+  <div class="facts">
+    <div class="card warn"><h3>It's still new</h3><p>Concat is in beta. In its own words: "it works, and it still has edges." Save your work, and tell them when something breaks.</p></div>
+    <div class="card"><h3>The AI downloads once</h3><p>Captions, background removal and voices each download their model the first time you use them. After that, no internet needed.</p></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>If something doesn't work</h2>
+  <dl>
+    <div class="win"><dt>Windows won't open it at all</dt><dd>If <b>Smart App Control</b> is on, Windows blocks apps that aren't signed, with no Run anyway button.</dd></div>
+    <div><dt>The window closes right after it opens</dt><dd>That's usually the graphics driver. Open it again: Concat notices and draws without the graphics card next time.</dd></div>
+    <div><dt>Claude can't find Concat</dt><dd>Check the path in the step above matches where Concat is installed, then restart Claude.</dd></div>
+  </dl>
+</section>
+
+<section class="wrap">
+  <h2>Official pages</h2>
+  <ul class="keys"><li><a href="https://concatapp.com/" target="_blank" rel="noopener">Concat website <span>Download</span></a></li><li><a href="https://github.com/jub0t/Concat" target="_blank" rel="noopener">Concat <span>GitHub</span></a></li><li><a href="https://github.com/jub0t/Concat/blob/main/docs/MCP.md" target="_blank" rel="noopener">Connect an AI agent <span>MCP</span></a></li></ul>
+</section>
+
+<section class="wrap">
+  <h2>Claude runs my Instagram for 30 days</h2>
+  <p class="sub">Follow to see the next one, and whether it works.</p>
+  <div class="card card-follow"><img src="data:image/jpeg;base64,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" alt=""><div><p class="nm">aeran.ai <svg role="img" aria-label="Verified" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="11" fill="#fff"/><path fill="#0095F6" fill-rule="evenodd" d="M19.998 3.094 14.638 0l-2.972 5.15H5.432v6.354L0 14.64 3.094 20 0 25.359l5.432 3.137v5.905h5.975L14.638 40l5.36-3.094L25.358 40l3.232-5.6h6.162v-6.01L40 25.359 36.905 20 40 14.641l-5.248-3.03v-6.46h-6.419L25.358 0l-5.36 3.094Zm7.415 11.225 2.254 2.287-11.43 11.5-6.835-6.93 2.244-2.258 4.587 4.581 9.18-9.18Z"/></svg></p><p class="small">30 days with Claude</p></div><a href="https://www.instagram.com/aeran.ai/" target="_blank" rel="noopener">Follow</a></div>
+</section>
+</main>
+
+<footer class="wrap">
+  <p>The steps come from Concat's own guides and GitHub page, checked on 21 December 2026. Apps change fast, so if something looks different, follow their own page.</p>
+  <p>Not made by or connected to Concat or CapCut. <a href="../guides/">All guides</a></p>
+</footer>
+
+<script>
+const root = document.documentElement;
+const setOs = (v) => { root.dataset.os = v; document.querySelectorAll("[data-set]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.set === v)); };
+setOs(/Mac/.test(navigator.platform) && navigator.maxTouchPoints < 2 ? "mac" : "win");
+document.querySelectorAll("[data-set]").forEach((b) => b.addEventListener("click", () => setOs(b.dataset.set)));
+const copy = async (text) => { try { await navigator.clipboard.writeText(text); } catch { const t = document.createElement("textarea"); t.value = text; document.body.append(t); t.select(); document.execCommand("copy"); t.remove(); } };
+const say = (b, s) => { const o = b.dataset.o ??= b.textContent; b.textContent = s; setTimeout(() => (b.textContent = o), 1600); };
+document.querySelectorAll(".cmd button, .ask button").forEach((b) => b.addEventListener("click", async () => { await copy(b.previousElementSibling.textContent); say(b, "Copied"); }));
+document.getElementById("share")?.addEventListener("click", async (e) => { const b = e.currentTarget; if (navigator.share) { try { await navigator.share({ title: document.title, url: location.href }); } catch {} } else { await copy(location.href); say(b, "Copied"); } });
+</script>
+</html>
